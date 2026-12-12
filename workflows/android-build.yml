@@ -1,0 +1,124 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - android-setup
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: |
+          npm install --legacy-peer-deps
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets --legacy-peer-deps
+
+      - name: Build web app
+        run: npm run build
+
+      - name: Configure Capacitor
+        run: |
+          rm -f capacitor.config.ts
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.alireza.gbrapp",
+            "appName": "Island: Lost Memories",
+            "webDir": "dist",
+            "backgroundColor": "#000000"
+          }
+          EOF
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Prepare App Icon Assets
+        run: |
+          python3 -m pip install --break-system-packages --quiet pillow
+          mkdir -p assets
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          src = Image.open("public/app-icon-source.png").convert("RGBA")
+          src.resize((1024, 1024), Image.Resampling.LANCZOS).save("assets/icon-only.png", optimize=True)
+          src.resize((1024, 1024), Image.Resampling.LANCZOS).save("assets/icon-foreground.png", optimize=True)
+          Image.new("RGBA", (1024, 1024), (0, 0, 0, 255)).save("assets/icon-background.png", optimize=True)
+          src.resize((192, 192), Image.Resampling.LANCZOS).save("public/pwa-192x192.png", optimize=True)
+          src.resize((512, 512), Image.Resampling.LANCZOS).save("public/pwa-512x512.png", optimize=True)
+          src.resize((512, 512), Image.Resampling.LANCZOS).save("public/pwa-maskable-512x512.png", optimize=True)
+          src.resize((180, 180), Image.Resampling.LANCZOS).save("public/apple-touch-icon.png", optimize=True)
+          PY
+
+      - name: Generate App Icons
+        run: npx capacitor-assets generate --android
+
+      - name: Sync Android
+        run: npx cap sync android
+
+      - name: Configure Android release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/island-release.jks
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          gradle_file = Path("android/app/build.gradle")
+          text = gradle_file.read_text()
+          pattern = r'buildTypes\s*\{\s*release\s*\{'
+          replacement = """signingConfigs {
+                  release {
+                      storeFile file("island-release.jks")
+                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+                  }
+              }
+
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release"""
+          updated, count = re.subn(pattern, replacement, text, count=1)
+          if count != 1:
+              raise SystemExit("Could not find the release buildTypes block in android/app/build.gradle")
+          gradle_file.write_text(updated)
+          PY
+
+      - name: Build signed Release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Island-Lost-Memories-Release-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
