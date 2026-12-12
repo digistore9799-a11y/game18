@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Splash — Island: Lost Memories</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#F5B82E',
+        'on-gold': '#241910',
+        'health': '#E53935',
+        'on-health': '#101010',
+        'hunger': '#43A047',
+        'on-hunger': '#272727',
+        'thirst': '#1E88E5',
+        'on-thirst': '#1E1E1E',
+        'energy': '#FB8C00',
+        'on-energy': '#241910',
+        'wood-border': '#4C2700',
+        'wood-highlight': '#BD8552',
+        'light-primary': '#0D631B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E7D32',
+        'light-on-primary-container': '#CBFFC2',
+        'light-secondary': '#835425',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBF87',
+        'light-on-secondary-container': '#7A4B1E',
+        'light-tertiary': '#00569F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006ECA',
+        'light-on-tertiary-container': '#EBF1FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#241910',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#ECD6C6',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E8',
+        'light-surface-container': '#FFEADB',
+        'light-surface-container-high': '#FAE4D4',
+        'light-surface-container-highest': '#F4DECE',
+        'light-on-surface': '#241910',
+        'light-surface-variant': '#DBE6D5',
+        'light-on-surface-variant': '#40493D',
+        'light-outline': '#707A6C',
+        'light-outline-variant': '#BFCABA',
+        'light-inverse-surface': '#3B2E23',
+        'light-inverse-on-surface': '#FFEEE2',
+        'light-inverse-primary': '#88D982',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#88D982',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#2E7D32',
+        'dark-on-primary-container': '#CBFFC2',
+        'dark-secondary': '#F9BA82',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#683D0F',
+        'dark-on-secondary-container': '#E6A872',
+        'dark-tertiary': '#A5C8FF',
+        'dark-on-tertiary': '#00315F',
+        'dark-tertiary-container': '#006ECA',
+        'dark-on-tertiary-container': '#EBF1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1108',
+        'dark-on-background': '#F4DECE',
+        'dark-surface': '#1B1108',
+        'dark-surface-dim': '#1B1108',
+        'dark-surface-bright': '#44372C',
+        'dark-surface-container-lowest': '#160C05',
+        'dark-surface-container-low': '#241910',
+        'dark-surface-container': '#291D13',
+        'dark-surface-container-high': '#34281D',
+        'dark-surface-container-highest': '#3F3227',
+        'dark-on-surface': '#F4DECE',
+        'dark-surface-variant': '#40493D',
+        'dark-on-surface-variant': '#BFCABA',
+        'dark-outline': '#8A9485',
+        'dark-outline-variant': '#40493D',
+        'dark-inverse-surface': '#F4DECE',
+        'dark-inverse-on-surface': '#3B2E23',
+        'dark-inverse-primary': '#1B6D24',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'hud-inset': '24px',
+        'panel-padding': '20px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Sometype Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '80ms',
+        'panel-enter': '200ms',
+        'meter-fill': '250ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'panel-enter': '0ms',
+        'meter-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'meter-fill': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased overflow-x-hidden">
+  <main onclick="window.location.href=&#39;../main-menu/MainMenu.html&#39;" class="relative min-h-[1024px] w-full flex flex-col items-center justify-between p-hud-inset overflow-hidden cursor-pointer" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Atmospheric Island Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUbemq9wfNH82mK5Ob6FgmAxXWhO_50v6M9L-7FbFqye2ayzOHy_IcrYtTNRBbvcDEmC4rQkaxtN1dMaL95ac6C1Npgv0IH290AoAVZgfMFBLTzySfuJIssm95Drzb6BVnqrHHRmnGTYTkbnHPcHwwuG0v-VjKd1wuytY88CrkPSzMDzkfVo_jKNhrkr_Fb5xc9LDm4NT1jvC6SfckrQuKFcNmYpAxsfLdv5lXQrxj1bw" alt="Island horizon at dawn" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
+    <div class="absolute inset-0 bg-dark-scrim/60 pointer-events-none"></div>
+
+    <!-- Top Safe-Area Offline Tag -->
+    <header class="relative z-10 w-full flex justify-end">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface border border-wood-border">
+        Offline Survival Adventure
+      </span>
+    </header>
+
+    <!-- Center Brand Emblem -->
+    <section aria-label="Game logo" class="relative z-10 flex flex-col items-center gap-gutter-md my-auto">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHSjb7rXy-P-1O-F9SOQ6aJgQV1aLaGZrXX8fSgoEtkVlzdzj0GYzVk8-ugwuD2pVXPiqaLft0u7n7Yb6itpj01D638gYkJohLw6wAoSN3END_ZJ25RRAN9L1tIuHbFPMek1Kl4WTEwfbTGJpBSdLrHFVvcnQf1rFkHw1KLQS8B1uuekiUseBV1DiYFnJqVJ2477Exui3h2JkVPp-6FnMJth8JYJvPQuHUMngXN5aHIfDw55PS5EApXw" alt="Island: Lost Memories app icon" class="w-28 h-28 rounded-xl object-cover border-4 border-wood-border shadow-2xl">
+      <div class="px-gutter-xl py-gutter-md rounded-lg bg-light-secondary text-light-on-secondary border-4 border-wood-border border-b-8 shadow-2xl flex flex-col items-center text-center">
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-gold tracking-wide drop-shadow">
+          ISLAND
+        </h1>
+        <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary tracking-wide">
+          Lost Memories
+        </p>
+      </div>
+    </section>
+
+    <!-- Bottom Independent Loading Indicator -->
+    <footer class="relative z-10 w-full max-w-lg flex flex-col items-center gap-gutter-sm pb-gutter-md">
+      <div class="w-full flex items-center justify-between px-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Preparing local island world...</span>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-gold tabular-nums">68%</span>
+      </div>
+      <div role="progressbar" aria-label="Loading game world" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" class="w-full h-4 rounded-full bg-dark-surface-container-lowest border-2 border-wood-border overflow-hidden shadow-lg">
+        <div class="h-full w-[68%] bg-light-primary-container rounded-full transition-all duration-meter-fill"></div>
+      </div>
+    </footer>
+  </main>
+
+
+</body></html>

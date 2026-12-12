@@ -1,0 +1,174 @@
+MASTER PROMPT — GOOGLE STITCH GAME DESIGN
+PROJECT: ISLAND: LOST MEMORIES
+
+You are designing the complete UI/UX and visual screen system for a real, offline-first, single-player Android 2D survival-and-crafting game. You are designing the game interface and communicating intended interactions to a downstream implementation tool. Do NOT build or compile the application, generate an APK, or replace the visual design with architecture documentation.
+
+PROJECT SOURCE OF TRUTH
+Use the following approved project decisions:
+- Game name: Island: Lost Memories
+- Genre: 2D Survival & Crafting
+- Platform: Android phones
+- Play mode: single-player, offline
+- Orientation: landscape
+- Camera: top-down
+- Art direction: polished 2D cartoon, colorful and detailed, with coherent character proportions, environmental depth, soft shadows, highlights and readable silhouettes.
+- Language: English
+- Game duration: endless survival, alongside a story thread about discovering the protagonist's lost past.
+- Setting/story: the protagonist wakes on an unfamiliar island after an accident with no memory. The player explores, survives, builds a base and gradually uncovers clues about the protagonist's past. Further islands become accessible progressively by building and using a boat.
+- Core loop: explore → gather resources → craft tools/equipment → maintain survival needs → farm/raise animals → expand the base → prepare a boat → discover new islands → gain XP/skills and uncover story clues.
+- Survival meters: Health, Hunger, Thirst and Energy.
+- Resources: wood, stone, metal, plants and food.
+- Base structures: house, storage, farm, workshop, defensive wall and watchtower.
+- Farming: plant and harvest crops, water and care for plants, raise animals and prepare different foods.
+- Animals: some animals can be tamed and kept at the base; wildlife also exists.
+- Threats: wild animals and mysterious/fantasy creatures. Combat is simple and uses basic tools such as a stick or spear.
+- Progression: earn XP through activities; improve character skills, tools and equipment; discover books and learning items.
+- World: open, exploratory and non-linear, with multiple islands, different environments/resources, and a day/night cycle. Some creatures behave differently at night.
+- Death: the player loses some carried resources; the base and main progression remain.
+- Saving: automatic and manual save/load.
+- Difficulty: Easy, Normal and Hard.
+- First playable scope (MVP): one complete island, character movement, resource gathering, survival meters, inventory, crafting, base building, basic farming, a small selection of animals and enemies, simple combat, day/night cycle, and save/load. More islands and expanded content can be added later.
+- Input: touch joystick for movement and separate touch buttons for interaction and combat.
+- Device adaptation: landscape layouts must adapt to different phone aspect ratios without stretching characters, clipping essential HUD or controls, or creating unnecessary letterboxing.
+
+Do not invent an audience age, monetization model, multiplayer mode, online account system, exact item statistics, exact recipes, exact XP values, exact quest count or unapproved story ending. Use representative sample values only as clearly labelled visual examples, never as fixed game rules. The first version must remain feasible and focused on one polished playable island.
+
+REFERENCE IMAGES — USE THESE EXACT FILENAMES
+The following are the actual image filenames in the supplied ZIP under the folder Stitch_Required. Use them as visual references and do not invent additional uploaded filenames:
+1. Gameplay_Reference.png — PRIMARY gameplay composition and quality baseline. Use it to guide the top-down island scene, protagonist scale, environment, HUD placement and touch-control visual language. This is a concept reference, not proof that every shown element is implemented.
+2. Main_Menu_Reference.png — opening/menu artwork and title-screen visual reference.
+3. Character_Reference.png — protagonist appearance, proportions, outfit, color language and movement/pose reference.
+4. Environment_Reference.png — island biome, terrain, vegetation, water and environmental palette reference.
+5. Animals_and_Creatures_Reference.png — visual reference for tameable animals, wildlife and fantasy threats.
+6. Buildings_Reference.png — house, workshop, farm, walls, watchtower and base-building visual reference.
+7. Resources_Reference.png — wood, stone, metal, plants, crops, food and collectible-item visual reference.
+8. Tools_and_Equipment_Reference.png — basic tools, equipment and survival-item visual reference.
+9. Game_Icon_Concept.png — concept reference for the app icon. It is a crop/concept reference, not a finalized 1024×1024 production icon.
+
+These images are cropped reference panels from a concept sheet. Treat them as art-direction and consistency references, not as production-ready sprite sheets or independently animated assets. Do not assume they contain transparent sprites or implementation-ready animation frames. Preserve their visual identity when designing; do not redraw them as generic flat placeholders. Keep backgrounds, game objects, HUD and controls separable in the design wherever possible. The optional Full_Visual_Concept_Sheet.png is not required for upload and should not be treated as an additional essential asset.
+
+CANVAS AND RESPONSIVE LANDSCAPE LAYOUT
+- Use a landscape logical reference canvas of 1600 × 900 (16:9).
+- This is a design reference, not a fixed runtime canvas.
+- Design adaptive full-viewport layouts for 16:9, 18:9, 19.5:9 and 20:9 landscape phones.
+- Extend or reframe the world/background as needed. Do not stretch the protagonist, creatures, buildings or UI.
+- Anchor HUD and touch controls inside safe areas, away from rounded corners and system gesture areas.
+- Avoid letterboxing/pillarboxing caused by scaling a fixed canvas with “contain”, unnecessary gameplay scrolling, tiny controls or clipped essential content.
+- Keep touch targets comfortable and labels legible. Maintain clear spacing between controls.
+- Approximate reference-canvas placements for the gameplay screen:
+  * Top-left: compact player portrait/level and survival meters within roughly x=28–360, y=24–150.
+  * Top-center: compact resource counters within roughly x=520–1080, y=24–105.
+  * Top-right: pause/settings button within roughly x=1500–1570, y=24–94.
+  * Bottom-left: movement joystick within roughly x=45–235, y=665–855.
+  * Bottom-right: interaction/action controls within roughly x=1320–1560, y=650–855.
+  * Bottom-center: quick inventory/hotbar within roughly x=520–1080, y=785–875.
+  These are approximate design zones, not rigid pixel locks. Keep their complete bounds inside the safe area and adapt them for device shape and thumb reach.
+- Do not show a rotate instruction screen in the approved landscape orientation unless the browser preview is incorrectly opened in portrait; if needed, make it a preview-only helper.
+
+DESIGN SYSTEM
+Create one coherent professional game design system:
+- Palette: forest greens, ocean blues, warm wood browns, sandy neutrals, and restrained warm accent colors. Use night-time darker blue/teal tones while preserving readability.
+- Typography: friendly, highly legible game typography; clear hierarchy for headings, labels, meters and item counts. Use English labels.
+- Buttons: tactile illustrated game buttons with clear normal, pressed, disabled and selected states.
+- Icons: consistent illustrated icons for resources, tools, crafting, inventory, settings, map and missions.
+- HUD: compact, readable and visually integrated into the game world without obscuring play.
+- Feedback: clear visual states for collecting, crafting success/failure, taking damage, low survival meters, unlocking an island, earning XP, taming an animal and saving.
+- Environmental depth: layered vegetation, terrain, shoreline, water, rocks and structures. Preserve the visual richness of the reference art.
+- Avoid a generic website/dashboard appearance. This should look like a polished mobile game.
+
+GAMEPLAY BEHAVIOR TO COMMUNICATE
+Design the interface to make these interactions understandable:
+- The player moves in the top-down world using a virtual joystick.
+- Nearby objects can be gathered or interacted with using a context-sensitive interaction button. Show a clear proximity/availability state.
+- The player can select a tool or item from the hotbar/inventory and use appropriate action buttons.
+- Resource nodes and interactable objects should have clear visual affordances and feedback. Represent collision boundaries and interaction range conceptually; do not imply the player can walk through solid trees, rocks, buildings or walls.
+- Inventory displays collected resources, food, tools and equipment.
+- Crafting shows recipes, required materials, available/unavailable states and a craft action. Do not invent exact recipe quantities; use illustrative examples clearly marked as examples.
+- Building mode allows selecting an approved structure, previewing its placement and confirming or cancelling. Show invalid placement feedback for blocked/overlapping areas.
+- Farming supports selecting a crop plot, planting, watering and harvesting.
+- Tameable animals can be approached and interacted with, then represented at the base after taming. Do not invent complex animal breeding systems.
+- Combat is simple: choose a basic tool/weapon and use an attack action against a nearby threat. Show health feedback and readable enemy states; avoid graphic violence.
+- The day/night cycle must be communicated through environmental lighting and a compact time-of-day cue. Some threats may become more active at night.
+- XP and skill progression are shown in a progression screen, with skills and equipment upgrades. Books/learning items can unlock or contribute to skills.
+- A boat is the progression gate for travelling to further islands. In the MVP, the first island is the fully playable focus; show later islands as locked/coming progression destinations rather than pretending they are already playable.
+- On defeat, explain that some carried resources are lost while the base and main progression remain. Provide a return/recovery flow.
+- Provide both manual save feedback and an unobtrusive autosave indicator. Saving must be local/offline.
+
+SCREEN INVENTORY — DESIGN THE COMPLETE CORE SET
+Create the screens below as one connected design system. Show the full screen set in one submission, prioritizing gameplay and core identity first, then menus and supporting screens. If Stitch cannot produce every screen in one pass, preserve the core gameplay and navigation first; do not claim missing screens are complete.
+
+1. Splash / Loading
+   - Brief branded transition using the game logo and one independent loading indicator.
+   - Do not put a loading bar on the main menu.
+2. Main Menu
+   - Use Main_Menu_Reference.png for visual direction.
+   - Show game title, Play, Settings and Continue only when a local save exists.
+   - Keep the menu uncluttered and preserve the island adventure mood.
+3. New Game / Story Introduction
+   - Briefly establish that the protagonist wakes on an unfamiliar island with lost memories.
+   - Provide a clear Continue action; do not reveal the mystery's ending.
+4. Tutorial / Controls
+   - Explain movement joystick, interaction, hotbar, inventory and basic survival meters with concise visual callouts.
+   - Allow the player to continue into the first island.
+5. Core Gameplay
+   - Use Gameplay_Reference.png as the primary layout/quality reference.
+   - Show the top-down island, protagonist, resources, base elements, survival HUD, resource counters, hotbar, joystick and action controls.
+   - Include readable sample states for day and night, without hardcoding sample values as game rules.
+6. Inventory
+   - Categorized item grid for resources, food, tools and equipment; item details and usable/equip action.
+7. Crafting
+   - Recipe list, required-material display, craft button and unavailable/available states.
+8. Building
+   - Structure selection, placement preview, confirm/cancel controls and blocked-placement feedback.
+9. Farming / Animal Care
+   - Crop plot states (empty, planted, needs water, ready to harvest) and a simple animal interaction/management view.
+10. Map / Island Discovery
+   - Current island map and destinations. Show later islands locked until the boat progression requirement is met.
+11. Skills / Progression
+   - XP progress, skill categories, upgrade states, equipment improvement and learning-item discovery.
+12. Missions / Story Clues
+   - Story clue journal and optional exploration tasks. Keep story discoveries consistent with the amnesia premise.
+13. Pause / Settings
+   - Resume, save, settings and return-to-main-menu actions with a confirmation before leaving unsaved progress.
+   - Include difficulty selection (Easy, Normal, Hard), audio controls and accessible display options.
+14. Defeat / Recovery
+   - Explain loss of some carried resources and preservation of base/main progress.
+   - Provide a clear continue/recover action.
+15. Save / Load Feedback
+   - Clear local save confirmation and autosave state; do not imply cloud sync or online accounts.
+16. Optional Story Milestone / Island Unlock
+   - A concise reward/unlock presentation for a new clue or newly accessible island. Do not design a final ending screen because survival is endless and the full story ending has not been specified.
+
+NAVIGATION AND STATE FLOW
+- Main Menu → New Game / Continue → Story Introduction (new game only) → Tutorial → Gameplay.
+- Gameplay → Inventory / Crafting / Building / Farming / Map / Skills / Missions; provide clear return-to-game navigation.
+- Gameplay → Pause → Resume or Settings or Save or confirmed Main Menu.
+- Gameplay → Defeat → Recovery → Gameplay.
+- Boat progression → Island Discovery → newly unlocked destination, when implemented.
+- Keep back navigation predictable and prevent accidental loss of progress.
+- Clearly distinguish modal overlays from full screens. Do not create dead-end buttons or decorative controls with no defined action.
+
+HANDOFF AND IMPLEMENTATION CLARITY
+- Use meaningful component and screen names (for example: GameplayHUD, SurvivalMeters, ResourceCounter, VirtualJoystick, ActionButton, InventoryPanel, CraftingPanel, BuildPlacementPreview, IslandMap, SkillProgressPanel, PauseMenu).
+- Prefer reusable UI components and consistent spacing, typography and states.
+- Keep game objects, background art, HUD and controls visually distinct so the downstream implementation can map them to separate layers/components.
+- Use local assets where supported. Do not assume Stitch transfers every original asset file; the asset package must remain available separately for the later AI Studio step.
+- Document each screen's purpose, visible information, actions, button destinations, states and approximate layout.
+- Communicate local/offline save intent and the first-island MVP scope.
+- Do not ask for an APK, Android build pipeline, backend, online services or code generation in Stitch.
+
+FINAL QUALITY REVIEW
+Before presenting the design, check:
+- All screen names and navigation destinations are consistent.
+- All approved gameplay systems are represented without inventing unapproved mechanics.
+- The protagonist and art style remain consistent across screens.
+- The correct landscape reference proportions are used.
+- HUD, buttons and controls fit fully within safe areas and do not overlap.
+- Touch controls are large enough and labels remain visible.
+- The gameplay screen is an actual gameplay-oriented composition, not a promotional poster or generic dashboard.
+- The design supports responsive framing across the listed phone aspect ratios.
+- The MVP remains feasible: one complete first island, with later islands represented as progression/locked destinations.
+- No final story ending, multiplayer, online account, monetization or unapproved feature is invented.
+
+DELIVERABLE
+Create the complete connected Google Stitch game design for Island: Lost Memories, including the core gameplay screen and all essential supporting screens listed above, with clear navigation, interaction states and responsive landscape behavior. Prioritize the playable gameplay experience and preserve the supplied reference art direction. Do not start programming or claim that a working game has been built.

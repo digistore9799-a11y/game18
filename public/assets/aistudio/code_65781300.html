@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Gameplay — Island: Lost Memories</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#F5B82E',
+        'on-gold': '#241910',
+        'health': '#E53935',
+        'on-health': '#101010',
+        'hunger': '#43A047',
+        'on-hunger': '#272727',
+        'thirst': '#1E88E5',
+        'on-thirst': '#1E1E1E',
+        'energy': '#FB8C00',
+        'on-energy': '#241910',
+        'wood-border': '#4C2700',
+        'wood-highlight': '#BD8552',
+        'light-primary': '#0D631B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E7D32',
+        'light-on-primary-container': '#CBFFC2',
+        'light-secondary': '#835425',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBF87',
+        'light-on-secondary-container': '#7A4B1E',
+        'light-tertiary': '#00569F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006ECA',
+        'light-on-tertiary-container': '#EBF1FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#241910',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#ECD6C6',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E8',
+        'light-surface-container': '#FFEADB',
+        'light-surface-container-high': '#FAE4D4',
+        'light-surface-container-highest': '#F4DECE',
+        'light-on-surface': '#241910',
+        'light-surface-variant': '#DBE6D5',
+        'light-on-surface-variant': '#40493D',
+        'light-outline': '#707A6C',
+        'light-outline-variant': '#BFCABA',
+        'light-inverse-surface': '#3B2E23',
+        'light-inverse-on-surface': '#FFEEE2',
+        'light-inverse-primary': '#88D982',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#88D982',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#2E7D32',
+        'dark-on-primary-container': '#CBFFC2',
+        'dark-secondary': '#F9BA82',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#683D0F',
+        'dark-on-secondary-container': '#E6A872',
+        'dark-tertiary': '#A5C8FF',
+        'dark-on-tertiary': '#00315F',
+        'dark-tertiary-container': '#006ECA',
+        'dark-on-tertiary-container': '#EBF1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1108',
+        'dark-on-background': '#F4DECE',
+        'dark-surface': '#1B1108',
+        'dark-surface-dim': '#1B1108',
+        'dark-surface-bright': '#44372C',
+        'dark-surface-container-lowest': '#160C05',
+        'dark-surface-container-low': '#241910',
+        'dark-surface-container': '#291D13',
+        'dark-surface-container-high': '#34281D',
+        'dark-surface-container-highest': '#3F3227',
+        'dark-on-surface': '#F4DECE',
+        'dark-surface-variant': '#40493D',
+        'dark-on-surface-variant': '#BFCABA',
+        'dark-outline': '#8A9485',
+        'dark-outline-variant': '#40493D',
+        'dark-inverse-surface': '#F4DECE',
+        'dark-inverse-on-surface': '#3B2E23',
+        'dark-inverse-primary': '#1B6D24',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'hud-inset': '24px',
+        'panel-padding': '20px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Sometype Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '80ms',
+        'panel-enter': '200ms',
+        'meter-fill': '250ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'panel-enter': '0ms',
+        'meter-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'meter-fill': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased overflow-x-hidden">
+  <main class="relative min-h-[1024px] w-full flex flex-col justify-between p-hud-inset overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top-Down Island Gameplay World -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_rzDsfyXPxxygN8FNxJ92QmqQXl__REZOfMreYVnn67YAUZ9v863Fmv6RrezXrhyyC4lgMOCtK0VWVNueG_tWa83jzzp-Pr17AY_IMG0uSyWKycmPIbqXBy8leT1bGTM_KxXNALxY3jb-IVBnujZTkVz7IvUai35VwY_S0g55XzwgoFMt9z0Omvl_fL0OCaaNOUij7BIvj7rvRoYgXu75SqVjubXmTLqS_ySh_-4zrsKwMliliUnPbWJ9YA4" alt="Top-down island clearing with protagonist chopping an oak tree near timber house, carrot plot, campfire, and shoreline" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
+
+    <!-- Interactive Day / Night Atmosphere Overlay -->
+    <div id="night-overlay" class="absolute inset-0 bg-dark-tertiary-container/65 pointer-events-none transition-opacity duration-panel-enter opacity-0" aria-hidden="true"></div>
+
+    <!-- TOP HUD ROW (Safe Area) -->
+    <header class="relative z-10 w-full flex items-start justify-between gap-gutter-md">
+      <!-- Top-Left: Protagonist Portrait + Level + 4 Survival Meters -->
+      <section aria-label="Player survival status" class="flex items-center gap-gutter-md p-gutter-sm rounded-lg bg-dark-surface/85 border-2 border-wood-border shadow-lg">
+        <!-- Portrait & Level (Link to Skills) -->
+        <button type="button" onclick="window.location.href=&#39;../skills/SkillsProgression.html&#39;" aria-label="Open Skills and Progression" class="relative shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6y98hsrbtT9YhFia-kb-G1Y-yt4jI__oG_wmEFjI_yTAm9tCMkYqtNmTH_dR4nGygk4TlCVTqjkgpxn9QcoNukAILdHvWxH3nBTSAiLhOF5Y17tp3WAb8FizPqbFXLkTQhyAvfA5ZS7zxKcNFZ_hNDvCA4wUQPH_9WZdhuK5vW-ZTmvMHMa7CUxbSPSMo_EIteMTrEcdMQ0G7kg3wIfSb_t47Qsv_L12nAYAYFH1px55zhyXTSYB8JWXAlNq5lA" alt="Explorer portrait" class="w-16 h-16 rounded-full object-cover border-2 border-wood-highlight bg-light-surface">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="absolute -bottom-1 left-1/2 -translate-x-1/2 inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-gold text-on-gold border-2 border-wood-border tabular-nums">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">1</span>
+          </span>
+        </button>
+
+        <!-- 4 Survival Meters: Health, Hunger, Thirst, Energy -->
+        <div class="w-48 flex flex-col gap-gutter-xs">
+          <!-- Health -->
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-health text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+            <div class="flex-1 h-3 rounded-full bg-dark-surface-container-lowest border border-wood-border overflow-hidden" role="progressbar" aria-label="Health" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-[88%] bg-health rounded-full transition-all duration-meter-fill"></div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface w-8 text-right tabular-nums">88</span>
+          </div>
+          <!-- Hunger -->
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-hunger text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+            <div class="flex-1 h-3 rounded-full bg-dark-surface-container-lowest border border-wood-border overflow-hidden" role="progressbar" aria-label="Hunger" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-[76%] bg-hunger rounded-full transition-all duration-meter-fill"></div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface w-8 text-right tabular-nums">76</span>
+          </div>
+          <!-- Thirst -->
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-thirst text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+            <div class="flex-1 h-3 rounded-full bg-dark-surface-container-lowest border border-wood-border overflow-hidden" role="progressbar" aria-label="Thirst" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-[62%] bg-thirst rounded-full transition-all duration-meter-fill"></div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface w-8 text-right tabular-nums">62</span>
+          </div>
+          <!-- Energy -->
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-energy text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <div class="flex-1 h-3 rounded-full bg-dark-surface-container-lowest border border-wood-border overflow-hidden" role="progressbar" aria-label="Energy" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full w-[80%] bg-energy rounded-full transition-all duration-meter-fill"></div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface w-8 text-right tabular-nums">80</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Top-Center: Resource Counters + Day/Night Cycle Pill -->
+      <section aria-label="Resources and time of day" class="flex flex-wrap items-center justify-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-full bg-dark-surface/85 border-2 border-wood-border shadow-lg">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-gold" aria-hidden="true">forest</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">120</span>
+          </div>
+          <div class="w-px h-4 bg-wood-highlight/40"></div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-outline-variant" aria-hidden="true">landscape</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">85</span>
+          </div>
+          <div class="w-px h-4 bg-wood-highlight/40"></div>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-hunger" aria-hidden="true">nutrition</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">18</span>
+          </div>
+        </div>
+
+        <!-- Day/Night Toggle Button (Preview State Switcher) -->
+        <button id="day-night-toggle" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-full bg-dark-surface/85 text-dark-on-surface border-2 border-wood-border shadow-lg transition-transform duration-button-press active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+          <span id="time-icon" class="material-symbols-outlined text-gold" aria-hidden="true">wb_sunny</span>
+          <span id="time-label" data-design-text-token="label-sm" class="font-label text-label-sm">Day 1 • Noon (Tap for Night)</span>
+        </button>
+      </section>
+
+      <!-- Top-Right: Quick Navigation + Pause/Settings -->
+      <nav aria-label="Game menus" class="flex items-center gap-gutter-sm">
+        <button type="button" onclick="window.location.href=&#39;../map/MapDiscovery.html&#39;" aria-label="Island Map" class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary text-light-on-secondary border-2 border-wood-border border-b-4 shadow-lg transition-transform duration-button-press active:translate-y-0.5">
+          <span class="material-symbols-outlined" aria-hidden="true">map</span>
+        </button>
+        <button type="button" onclick="window.location.href=&#39;../missions/MissionsClues.html&#39;" aria-label="Story Clues" class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary text-light-on-secondary border-2 border-wood-border border-b-4 shadow-lg transition-transform duration-button-press active:translate-y-0.5">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+        </button>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.location.href=&#39;../pause-settings/PauseSettings.html&#39;" aria-label="Pause and Settings" class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-secondary text-light-on-secondary border-2 border-wood-border border-b-4 shadow-lg transition-transform duration-button-press ease-button-press hover:bg-light-on-secondary-container active:translate-y-0.5 active:border-b-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+          <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MIDDLE CONTEXTUAL FEEDBACK: Proximity & Autosave -->
+    <div class="relative z-10 w-full flex items-center justify-between pointer-events-none">
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface border border-gold/60 shadow">
+        <span class="material-symbols-outlined text-gold text-label-lg" aria-hidden="true">park</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Oak Tree in range • Tap Interact to chop</span>
+      </div>
+
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface/75 text-light-inverse-primary border border-wood-border">
+        <span class="material-symbols-outlined text-label-lg" aria-hidden="true">save</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Autosaved locally</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM CONTROLS ROW (Safe Area) -->
+    <footer class="relative z-10 w-full flex items-end justify-between gap-gutter-md">
+      <!-- Bottom-Left: Virtual Movement Joystick -->
+      <div aria-label="Movement joystick" class="relative w-36 h-36 rounded-full bg-dark-surface/55 border-2 border-light-surface/40 flex items-center justify-center shadow-lg select-none">
+        <span class="material-symbols-outlined absolute top-2 text-dark-on-surface/70" aria-hidden="true">keyboard_arrow_up</span>
+        <span class="material-symbols-outlined absolute bottom-2 text-dark-on-surface/70" aria-hidden="true">keyboard_arrow_down</span>
+        <span class="material-symbols-outlined absolute left-2 text-dark-on-surface/70" aria-hidden="true">keyboard_arrow_left</span>
+        <span class="material-symbols-outlined absolute right-2 text-dark-on-surface/70" aria-hidden="true">keyboard_arrow_right</span>
+        <div class="w-16 h-16 rounded-full bg-light-surface/85 border-2 border-wood-border shadow-md"></div>
+      </div>
+
+      <!-- Bottom-Center: Quick Inventory Hotbar + Backpack & Craft -->
+      <nav aria-label="Quick hotbar" class="flex items-center gap-gutter-sm p-gutter-sm rounded-lg bg-dark-surface/85 border-2 border-wood-border shadow-xl">
+        <!-- Slot 1 (Selected Axe) -->
+        <button type="button" aria-label="Equipped Axe" aria-pressed="true" class="relative w-14 h-14 rounded-md bg-light-primary-container text-light-on-primary border-2 border-gold flex items-center justify-center shadow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">carpenter</span>
+        </button>
+        <!-- Slot 2 (Pickaxe) -->
+        <button type="button" aria-label="Stone Pickaxe" class="relative w-14 h-14 rounded-md bg-light-surface-container-high text-light-on-surface border-2 border-wood-border flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hardware</span>
+        </button>
+        <!-- Slot 3 (Spear) -->
+        <button type="button" aria-label="Wooden Spear" class="relative w-14 h-14 rounded-md bg-light-surface-container-high text-light-on-surface border-2 border-wood-border flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">swords</span>
+        </button>
+        <!-- Slot 4 (Wood x15 - Open Building) -->
+        <button type="button" onclick="window.location.href=&#39;../building/Building.html&#39;" aria-label="Wood 15 - Open Building" class="relative w-14 h-14 rounded-md bg-light-surface-container-high text-light-on-surface border-2 border-wood-border flex items-center justify-center">
+          <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">forest</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md absolute -bottom-1 -right-1 px-1.5 rounded-full bg-gold text-on-gold border border-wood-border tabular-nums">15</span>
+        </button>
+        <!-- Slot 5 (Berries x8 - Open Farming) -->
+        <button type="button" onclick="window.location.href=&#39;../farming/Farming.html&#39;" aria-label="Berries 8 - Open Farming" class="relative w-14 h-14 rounded-md bg-light-surface-container-high text-light-on-surface border-2 border-wood-border flex items-center justify-center">
+          <span class="material-symbols-outlined text-health text-headline-md" aria-hidden="true">nutrition</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md absolute -bottom-1 -right-1 px-1.5 rounded-full bg-gold text-on-gold border border-wood-border tabular-nums">8</span>
+        </button>
+
+        <div class="w-px h-10 bg-wood-highlight/40 mx-gutter-xs"></div>
+
+        <!-- Backpack (Open Inventory) -->
+        <button type="button" onclick="window.location.href=&#39;../inventory/Inventory.html&#39;" aria-label="Open Inventory" class="w-14 h-14 rounded-md bg-light-secondary text-light-on-secondary border-2 border-wood-border border-b-4 flex items-center justify-center shadow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">backpack</span>
+        </button>
+        <!-- Crafting Quick Open -->
+        <button type="button" onclick="window.location.href=&#39;../crafting/Crafting.html&#39;" aria-label="Open Crafting" class="w-14 h-14 rounded-md bg-light-primary-container text-light-on-primary border-2 border-wood-border border-b-4 flex items-center justify-center shadow">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">construction</span>
+        </button>
+      </nav>
+
+      <!-- Bottom-Right: Context-Sensitive Interact + Combat Attack -->
+      <div class="flex items-end gap-gutter-md">
+        <!-- Combat / Attack (Links to Defeat/Recovery preview) -->
+        <button type="button" onclick="window.location.href=&#39;../defeat-recovery/DefeatRecovery.html&#39;" aria-label="Attack" class="w-20 h-20 rounded-full bg-light-secondary text-light-on-secondary border-4 border-wood-border shadow-xl flex flex-col items-center justify-center gap-gutter-xs transition-transform duration-button-press active:translate-y-0.5">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">swords</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Attack</span>
+        </button>
+
+        <!-- Context-Sensitive Interact (Highlighted Availability - Links to Building) -->
+        <button type="button" onclick="window.location.href=&#39;../building/Building.html&#39;" aria-label="Interact Chop Tree" class="w-24 h-24 rounded-full bg-light-primary-container text-light-on-primary border-4 border-gold shadow-xl flex flex-col items-center justify-center gap-gutter-xs transition-transform duration-button-press active:translate-y-0.5">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">pan_tool</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Chop</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('day-night-toggle');
+      var overlay = document.getElementById('night-overlay');
+      var icon = document.getElementById('time-icon');
+      var label = document.getElementById('time-label');
+      var isNight = false;
+      if (btn && overlay && icon && label) {
+        btn.addEventListener('click', function () {
+          isNight = !isNight;
+          overlay.classList.toggle('opacity-0', !isNight);
+          overlay.classList.toggle('opacity-100', isNight);
+          icon.textContent = isNight ? 'bedtime' : 'wb_sunny';
+          label.textContent = isNight ? 'Night 1 • Moonlit (Tap for Day)' : 'Day 1 • Noon (Tap for Night)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pause &amp; Settings — Island: Lost Memories</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#F5B82E',
+        'on-gold': '#241910',
+        'health': '#E53935',
+        'on-health': '#101010',
+        'hunger': '#43A047',
+        'on-hunger': '#272727',
+        'thirst': '#1E88E5',
+        'on-thirst': '#1E1E1E',
+        'energy': '#FB8C00',
+        'on-energy': '#241910',
+        'wood-border': '#4C2700',
+        'wood-highlight': '#BD8552',
+        'light-primary': '#0D631B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E7D32',
+        'light-on-primary-container': '#CBFFC2',
+        'light-secondary': '#835425',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBF87',
+        'light-on-secondary-container': '#7A4B1E',
+        'light-tertiary': '#00569F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006ECA',
+        'light-on-tertiary-container': '#EBF1FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#241910',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#ECD6C6',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1E8',
+        'light-surface-container': '#FFEADB',
+        'light-surface-container-high': '#FAE4D4',
+        'light-surface-container-highest': '#F4DECE',
+        'light-on-surface': '#241910',
+        'light-surface-variant': '#DBE6D5',
+        'light-on-surface-variant': '#40493D',
+        'light-outline': '#707A6C',
+        'light-outline-variant': '#BFCABA',
+        'light-inverse-surface': '#3B2E23',
+        'light-inverse-on-surface': '#FFEEE2',
+        'light-inverse-primary': '#88D982',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#88D982',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#2E7D32',
+        'dark-on-primary-container': '#CBFFC2',
+        'dark-secondary': '#F9BA82',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#683D0F',
+        'dark-on-secondary-container': '#E6A872',
+        'dark-tertiary': '#A5C8FF',
+        'dark-on-tertiary': '#00315F',
+        'dark-tertiary-container': '#006ECA',
+        'dark-on-tertiary-container': '#EBF1FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B1108',
+        'dark-on-background': '#F4DECE',
+        'dark-surface': '#1B1108',
+        'dark-surface-dim': '#1B1108',
+        'dark-surface-bright': '#44372C',
+        'dark-surface-container-lowest': '#160C05',
+        'dark-surface-container-low': '#241910',
+        'dark-surface-container': '#291D13',
+        'dark-surface-container-high': '#34281D',
+        'dark-surface-container-highest': '#3F3227',
+        'dark-on-surface': '#F4DECE',
+        'dark-surface-variant': '#40493D',
+        'dark-on-surface-variant': '#BFCABA',
+        'dark-outline': '#8A9485',
+        'dark-outline-variant': '#40493D',
+        'dark-inverse-surface': '#F4DECE',
+        'dark-inverse-on-surface': '#3B2E23',
+        'dark-inverse-primary': '#1B6D24',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'hud-inset': '24px',
+        'panel-padding': '20px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Sometype Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '80ms',
+        'panel-enter': '200ms',
+        'meter-fill': '250ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'panel-enter': '0ms',
+        'meter-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'meter-fill': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <main class="relative min-h-[1024px] w-full flex items-center justify-center p-hud-inset overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Dimmed Gameplay Backdrop -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_rzDsfyXPxxygN8FNxJ92QmqQXl__REZOfMreYVnn67YAUZ9v863Fmv6RrezXrhyyC4lgMOCtK0VWVNueG_tWa83jzzp-Pr17AY_IMG0uSyWKycmPIbqXBy8leT1bGTM_KxXNALxY3jb-IVBnujZTkVz7IvUai35VwY_S0g55XzwgoFMt9z0Omvl_fL0OCaaNOUij7BIvj7rvRoYgXu75SqVjubXmTLqS_ySh_-4zrsKwMliliUnPbWJ9YA4" alt="Island world background" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
+    <div class="absolute inset-0 bg-dark-scrim/70 pointer-events-none"></div>
+
+    <!-- Pause & Settings Panel -->
+    <section aria-label="Pause and Settings" class="relative z-10 w-full max-w-4xl rounded-lg bg-light-surface-container text-light-on-surface border-4 border-wood-border shadow-2xl p-panel-padding flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-md border-b-2 border-light-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">settings</span>
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Paused &amp; Settings</h1>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Offline-first local storage • No account required</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="window.location.href=&#39;../core-gameplay/CoreGameplay.html&#39;" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-primary-container text-light-on-primary border-2 border-wood-border border-b-4">
+          <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Resume Game</span>
+        </button>
+      </header>
+
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left 5 cols: Save & Session Actions -->
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border-2 border-wood-border flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Local Save</h2>
+            <p id="save-status" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Last saved locally on this device just now.
+            </p>
+            <button id="manual-save-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[48px] rounded-md bg-light-primary-container text-light-on-primary border-2 border-wood-border border-b-4">
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Progress Locally</span>
+            </button>
+          </div>
+
+          <!-- Return to Main Menu (With Unsaved Confirmation Trigger) -->
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low border-2 border-wood-border flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Exit Session</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Return to the title screen. Unsaved progress since your last save will prompt a confirmation.
+            </p>
+            <button id="open-leave-confirm" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[48px] rounded-md bg-light-error text-light-on-error border-2 border-wood-border border-b-4">
+              <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Return to Main Menu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 7 cols: Difficulty, Audio & Accessible Display -->
+        <div class="col-span-7 p-gutter-md rounded-md bg-light-surface-container-low border-2 border-wood-border flex flex-col gap-gutter-md">
+          <!-- Difficulty -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Difficulty</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" class="py-gutter-sm min-h-[44px] rounded-sm bg-light-surface-container border-2 border-wood-border text-light-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Easy</span>
+              </button>
+              <button type="button" aria-pressed="true" class="py-gutter-sm min-h-[44px] rounded-sm bg-light-primary-container text-light-on-primary border-2 border-wood-border">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Normal</span>
+              </button>
+              <button type="button" class="py-gutter-sm min-h-[44px] rounded-sm bg-light-surface-container border-2 border-wood-border text-light-on-surface">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Hard</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Audio Controls -->
+          <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Audio</span>
+            <label class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Music Volume</span>
+              <input type="range" min="0" max="100" value="75" class="w-48 accent-light-primary">
+            </label>
+            <label class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sound Effects</span>
+              <input type="range" min="0" max="100" value="90" class="w-48 accent-light-primary">
+            </label>
+          </div>
+
+          <!-- Accessible Display Options -->
+          <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Display &amp; Accessibility</span>
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Larger Touch Controls</span>
+              <input type="checkbox" checked class="w-5 h-5 rounded-sm text-light-primary border-wood-border">
+            </label>
+            <label class="flex items-center justify-between gap-gutter-md cursor-pointer">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">High-Contrast Survival Meters</span>
+              <input type="checkbox" class="w-5 h-5 rounded-sm text-light-primary border-wood-border">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unsaved Progress Confirmation Dialog -->
+    <dialog id="leave-confirm-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="leave-dialog-title" class="w-full max-w-md p-panel-padding rounded-lg bg-light-surface-container text-light-on-surface border-4 border-wood-border shadow-2xl">
+      <div class="flex flex-col gap-gutter-md">
+        <h2 id="leave-dialog-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-error">Return to Main Menu?</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">
+          Any progress made since your last local save will be lost.
+        </p>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-leave" type="button" class="px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-secondary text-light-on-secondary border-2 border-wood-border border-b-4">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Stay</span>
+          </button>
+          <button type="button" onclick="window.location.href=&#39;../main-menu/MainMenu.html&#39;" class="px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-error text-light-on-error border-2 border-wood-border border-b-4">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Leave</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <script>
+    (function () {
+      var saveBtn = document.getElementById('manual-save-btn');
+      var saveStatus = document.getElementById('save-status');
+      if (saveBtn && saveStatus) {
+        saveBtn.addEventListener('click', function () {
+          saveStatus.textContent = 'Saved locally to device storage!';
+        });
+      }
+      var openBtn = document.getElementById('open-leave-confirm');
+      var dialog = document.getElementById('leave-confirm-dialog');
+      var cancelBtn = document.getElementById('cancel-leave');
+      if (openBtn && dialog && cancelBtn) {
+        openBtn.addEventListener('click', function () {
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+        });
+        cancelBtn.addEventListener('click', function () {
+          if (typeof dialog.close === 'function') dialog.close();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
