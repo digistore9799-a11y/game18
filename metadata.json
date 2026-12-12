@@ -1,0 +1,6 @@
+{
+  "name": "Island: Lost Memories",
+  "description": "Offline-first 2D top-down survival and crafting game for Android browsers and mobile devices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
