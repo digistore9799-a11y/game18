@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #F5B82E;
+  --color-on-gold: #241910;
+  --color-health: #E53935;
+  --color-on-health: #101010;
+  --color-hunger: #43A047;
+  --color-on-hunger: #272727;
+  --color-thirst: #1E88E5;
+  --color-on-thirst: #1E1E1E;
+  --color-energy: #FB8C00;
+  --color-on-energy: #241910;
+  --color-wood-border: #4C2700;
+  --color-wood-highlight: #BD8552;
+  --color-hud-scrim: #241910;
+  --color-on-hud-scrim: #FFF8F5;
+
+  --color-light-primary: #0D631B;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2E7D32;
+  --color-light-on-primary-container: #CBFFC2;
+  --color-light-secondary: #835425;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFBF87;
+  --color-light-on-secondary-container: #7A4B1E;
+  --color-light-tertiary: #00569F;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #006ECA;
+  --color-light-on-tertiary-container: #EBF1FF;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F5;
+  --color-light-on-background: #241910;
+  --color-light-surface: #FFF8F5;
+  --color-light-surface-dim: #ECD6C6;
+  --color-light-surface-bright: #FFF8F5;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FFF1E8;
+  --color-light-surface-container: #FFEADB;
+  --color-light-surface-container-high: #FAE4D4;
+  --color-light-surface-container-highest: #F4DECE;
+  --color-light-on-surface: #241910;
+  --color-light-surface-variant: #DBE6D5;
+  --color-light-on-surface-variant: #40493D;
+  --color-light-outline: #707A6C;
+  --color-light-outline-variant: #BFCABA;
+
+  --color-dark-primary: #88D982;
+  --color-dark-on-primary: #003909;
+  --color-dark-primary-container: #2E7D32;
+  --color-dark-on-primary-container: #CBFFC2;
+  --color-dark-secondary: #F9BA82;
+  --color-dark-on-secondary: #4C2700;
+  --color-dark-secondary-container: #683D0F;
+  --color-dark-on-secondary-container: #E6A872;
+  --color-dark-tertiary: #A5C8FF;
+  --color-dark-on-tertiary: #00315F;
+  --color-dark-tertiary-container: #006ECA;
+  --color-dark-on-tertiary-container: #EBF1FF;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #1B1108;
+  --color-dark-on-background: #F4DECE;
+  --color-dark-surface: #1B1108;
+  --color-dark-surface-dim: #1B1108;
+  --color-dark-surface-bright: #44372C;
+  --color-dark-surface-container-lowest: #160C05;
+  --color-dark-surface-container-low: #241910;
+  --color-dark-surface-container: #291D13;
+  --color-dark-surface-container-high: #34281D;
+  --color-dark-surface-container-highest: #3F3227;
+  --color-dark-on-surface: #F4DECE;
+  --color-dark-surface-variant: #40493D;
+  --color-dark-on-surface-variant: #BFCABA;
+  --color-dark-outline: #8A9485;
+  --color-dark-outline-variant: #40493D;
+  --color-dark-inverse-primary: #88D982;
+  --color-dark-scrim: #000000;
+
+  --font-display: "Boogaloo", ui-rounded, "Trebuchet MS", sans-serif;
+  --font-headline: "Boogaloo", ui-rounded, "Trebuchet MS", sans-serif;
+  --font-title: "Capriola", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Capriola", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Capriola", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Sometype Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.safe-hud {
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-right: max(16px, env(safe-area-inset-right));
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  padding-left: max(16px, env(safe-area-inset-left));
+}
+
+.game-scroll {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
